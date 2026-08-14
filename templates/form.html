@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Blood Donation Eligibility AI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<main class="container">
+
+    <section class="card">
+
+        <h1>Blood Donation Eligibility AI</h1>
+
+        <p class="subtitle">
+            Educational ML prototype for further-screening estimation
+        </p>
+
+        <form method="POST">
+
+            <div class="grid">
+
+                <label>
+                    Age
+                    <input
+                        type="number"
+                        name="age"
+                        min="18"
+                        max="80"
+                        required
+                    >
+                </label>
+
+                <label>
+                    Weight (kg)
+                    <input
+                        type="number"
+                        name="weight"
+                        step="0.1"
+                        min="30"
+                        max="200"
+                        required
+                    >
+                </label>
+
+                <label>
+                    Hemoglobin (g/dL)
+                    <input
+                        type="number"
+                        name="hemoglobin"
+                        step="0.1"
+                        min="5"
+                        max="20"
+                        required
+                    >
+                </label>
+
+                <label>
+                    Systolic BP
+                    <input
+                        type="number"
+                        name="systolic_bp"
+                        min="70"
+                        max="220"
+                        required
+                    >
+                </label>
+
+                <label>
+                    Diastolic BP
+                    <input
+                        type="number"
+                        name="diastolic_bp"
+                        min="40"
+                        max="140"
+                        required
+                    >
+                </label>
+
+                <label>
+                    Recent illness?
+                    <select name="recent_illness" required>
+                        <option value="0">No</option>
+                        <option value="1">Yes</option>
+                    </select>
+                </label>
+
+                <label>
+                    Currently taking medication?
+                    <select name="medication" required>
+                        <option value="0">No</option>
+                        <option value="1">Yes</option>
+                    </select>
+                </label>
+
+                <label>
+                    Months since last donation
+                    <input
+                        type="number"
+                        name="months_since_donation"
+                        step="0.1"
+                        min="0"
+                        max="120"
+                        required
+                    >
+                </label>
+
+            </div>
+
+            <button type="submit">
+                Check with AI model
+            </button>
+
+        </form>
+
+
+        <!-- RESULT SECTION -->
+
+        {% if result %}
+        <section class="result" id="result">
+
+            <h2>{{ result }}</h2>
+
+            <p>{{ reason }}</p>
+
+        </section>
+        {% endif %}
+
+
+        <div class="disclaimer">
+
+            <strong>Important:</strong>
+            This is an educational ML prototype using synthetic data.
+            It does not provide medical clearance.
+            Actual blood-donation eligibility must be decided by a
+            qualified blood-donation professional under current local
+            screening rules.
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- HIDE OLD RESULT WHEN USER CHANGES ANY INPUT -->
+
+<script>
+
+    const resultBox = document.getElementById("result");
+
+    if (resultBox) {
+
+        const fields = document.querySelectorAll("input, select");
+
+        fields.forEach(field => {
+
+            field.addEventListener("input", function () {
+                resultBox.style.display = "none";
+            });
+
+            field.addEventListener("change", function () {
+                resultBox.style.display = "none";
+            });
+
+        });
+
+    }
+
+</script>
+
+
+</body>
+
+</html>

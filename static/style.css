@@ -1,0 +1,168 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #fff7f7;
+    color: #1f2937;
+}
+
+.container {
+    width: min(1050px, 92%);
+    margin: 50px auto;
+}
+
+/* Main form card */
+.card {
+    background: #ffffff;
+    padding: 42px;
+    border-radius: 24px;
+    border: 1px solid #fee2e2;
+    box-shadow: 0 18px 50px rgba(220, 38, 38, 0.10);
+}
+
+/* Heading */
+h1 {
+    margin: 0 0 10px;
+    font-size: 38px;
+    font-weight: 800;
+    color: #1f2937;
+}
+
+.subtitle {
+    color: #6b7280;
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+/* Form grid */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+    margin: 30px 0;
+}
+
+/* Labels */
+label {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    font-weight: 700;
+    color: #374151;
+    font-size: 14px;
+}
+
+/* Inputs and dropdowns */
+input,
+select {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #fecaca;
+    border-radius: 12px;
+    font-size: 15px;
+    background: #fff;
+    color: #1f2937;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+/* Input focus */
+input:focus,
+select:focus {
+    border-color: #dc2626;
+    box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.10);
+}
+
+/* Placeholder */
+input::placeholder {
+    color: #9ca3af;
+}
+
+/* Button */
+button {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: 800;
+    cursor: pointer;
+    background: #dc2626;
+    color: white;
+    box-shadow: 0 10px 22px rgba(220, 38, 38, 0.22);
+    transition: all 0.2s ease;
+}
+
+/* Button hover */
+button:hover {
+    background: #b91c1c;
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px rgba(220, 38, 38, 0.28);
+}
+
+/* Button click */
+button:active {
+    transform: translateY(0);
+}
+
+/* Result */
+.result {
+    margin-top: 30px;
+    padding: 22px;
+    border-radius: 16px;
+    background: #fff1f2;
+    border: 1px solid #fecdd3;
+    color: #991b1b;
+}
+
+/* Disclaimer */
+.disclaimer {
+    margin-top: 28px;
+    padding: 18px 20px;
+    background: #fff7ed;
+    border: 1px solid #fed7aa;
+    border-radius: 14px;
+    color: #7c2d12;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+/* Small red accent */
+.card::before {
+    content: "🩸  BloodAI";
+    display: inline-block;
+    margin-bottom: 18px;
+    padding: 8px 14px;
+    border-radius: 30px;
+    background: #fff1f2;
+    color: #dc2626;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+/* Mobile */
+@media (max-width: 650px) {
+
+    .container {
+        margin: 25px auto;
+    }
+
+    .card {
+        padding: 25px;
+        border-radius: 18px;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+}
